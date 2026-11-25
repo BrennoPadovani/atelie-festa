@@ -1,0 +1,31 @@
+# Blueprint do Render — copiar para a RAIZ do repositório (atelie-festa/render.yaml).
+# Render > New > Blueprint > selecionar o repositório. Os valores "sync: false"
+# são pedidos no painel na primeira criação (nunca commitar segredos).
+services:
+  - type: web
+    name: ateliefesta-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      # Neon: jdbc:postgresql://<host>/<db>?sslmode=require
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      # URL da Vercel, sem barra no final. Várias: separar por vírgula.
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      # Popula usuário/clientes/festas de demonstração se o banco estiver vazio.
+      - key: SEED_ENABLED
+        value: "true"

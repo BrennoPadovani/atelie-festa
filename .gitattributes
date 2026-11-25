@@ -1,0 +1,5 @@
+# Evita quebrar o mvnw no Docker (Linux) quando clonado/commitado no Windows
+* text=auto
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
