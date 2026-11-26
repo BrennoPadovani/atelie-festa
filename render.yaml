@@ -14,7 +14,7 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
-      # Neon: jdbc:postgresql://<host>/<db>?sslmode=require
+      # Supabase (Session pooler): jdbc:postgresql://<host-do-pooler>:5432/postgres?sslmode=require
       - key: SPRING_DATASOURCE_URL
         sync: false
       - key: SPRING_DATASOURCE_USERNAME

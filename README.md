@@ -3,16 +3,16 @@
 Sistema full stack de **gestão de personalizados, kits festa e agenda de eventos**, inspirado na operação de um ateliê de festas (Duda Personalizados). Permite cadastrar clientes, agendar festas/encomendas com tema, aniversariante, itens personalizados e valores (sinal e saldo), acompanhar o status de produção e gerar um resumo pronto para enviar à cliente pelo WhatsApp.
 
 - **Disciplina:** Frameworks Web II — Unilavras
-- **Autor:** Brenno Lucas Padovani Salgado <!-- TODO: se o grupo tiver mais integrantes, listar TODOS os nomes completos aqui -->
+- **Autor:** Brenno Lucas Padovani Salgado
 
 ## 🔗 Links
 
 | O quê | Link |
 |---|---|
-| Aplicação (Vercel) | _<!-- TODO: https://....vercel.app -->_ |
-| API (Render) | _<!-- TODO: https://....onrender.com -->_ |
-| Swagger UI (deploy) | _<!-- TODO: https://....onrender.com/swagger-ui.html -->_ |
-| Vídeo de demonstração | _<!-- TODO: link do Drive/YouTube não listado -->_ |
+| Aplicação (Vercel) | https://PREENCHER.vercel.app |
+| API (Render) | https://PREENCHER.onrender.com |
+| Swagger UI (deploy) | https://PREENCHER.onrender.com/swagger-ui.html |
+| Vídeo de demonstração | PREENCHER (link do Drive/YouTube não listado) |
 
 > ⏳ **Aviso:** o backend roda no plano gratuito do Render, que "dorme" após ~15 min sem uso. A **primeira requisição pode levar até ~1 minuto**; depois responde normalmente. Se o login demorar, aguarde.
 
@@ -24,8 +24,8 @@ Sistema full stack de **gestão de personalizados, kits festa e agenda de evento
 |---|---|
 | Frontend | React 19 (Vite), React Router, Axios, Tailwind CSS 4, Hooks + Context |
 | Backend | Java 25, Spring Boot 4.2, Spring Web, Spring Data JPA (Hibernate), Bean Validation, Spring Security + **JWT** (jjwt), **Swagger/OpenAPI** (springdoc 3) |
-| Banco | H2 em memória (dev) · PostgreSQL (produção — Neon) |
-| Deploy | Render (backend, Docker) · Vercel (frontend) · Neon (Postgres) |
+| Banco | H2 em memória (dev) · PostgreSQL (produção — Supabase) |
+| Deploy | Render (backend, Docker) · Vercel (frontend) · Supabase (Postgres) |
 
 ## ▶️ Como executar localmente
 
@@ -60,7 +60,7 @@ cd frontend && npm run lint && npm run build
 | Variável | Descrição |
 |---|---|
 | `SPRING_PROFILES_ACTIVE` | `prod` (já definido no Dockerfile) |
-| `SPRING_DATASOURCE_URL` / `_USERNAME` / `_PASSWORD` | Postgres, ex.: `jdbc:postgresql://<host>/<db>?sslmode=require` |
+| `SPRING_DATASOURCE_URL` / `_USERNAME` / `_PASSWORD` | Postgres (Supabase, Session pooler), ex.: `jdbc:postgresql://<host>:5432/postgres?sslmode=require` |
 | `JWT_SECRET` | Segredo HS256, mínimo 32 caracteres (obrigatório em prod) |
 | `JWT_EXPIRATION_MINUTES` | Validade do token (padrão 120) |
 | `CORS_ALLOWED_ORIGINS` | URL(s) do frontend, separadas por vírgula, sem `/` final |
@@ -98,7 +98,7 @@ atelie-festa/
 ```
 
 ## 🚀 Deploy (resumo)
-1. **Neon:** criar projeto Postgres; montar a URL JDBC.
+1. **Supabase:** criar projeto e usar a string do *Session pooler* como URL JDBC.
 2. **Render:** *New → Blueprint* no repositório; preencher `SPRING_DATASOURCE_*` e `CORS_ALLOWED_ORIGINS`.
 3. **Vercel:** importar o repositório com *Root Directory* `frontend` e `VITE_API_URL` = URL do Render.
 4. Atualizar `CORS_ALLOWED_ORIGINS` no Render com a URL final da Vercel e fazer redeploy.
