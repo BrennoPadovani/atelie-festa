@@ -3,7 +3,8 @@
 Sistema full stack de **gestão de personalizados, kits festa e agenda de eventos**, inspirado na operação de um ateliê de festas (Duda Personalizados). Permite cadastrar clientes, agendar festas/encomendas com tema, aniversariante, itens personalizados e valores (sinal e saldo), acompanhar o status de produção e gerar um resumo pronto para enviar à cliente pelo WhatsApp.
 
 - **Disciplina:** Frameworks Web II — Unilavras
-- **Autor:** Brenno Lucas Padovani Salgado
+- **Autor:** Brenno Lucas Padovani Salgado / Vinicius Lucas
+
 
 ## 🔗 Links
 
