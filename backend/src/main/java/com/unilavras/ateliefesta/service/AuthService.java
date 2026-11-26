@@ -4,6 +4,8 @@ import com.unilavras.ateliefesta.dto.AuthDtos.AuthResponse;
 import com.unilavras.ateliefesta.dto.AuthDtos.LoginRequest;
 import com.unilavras.ateliefesta.dto.AuthDtos.RegisterRequest;
 import com.unilavras.ateliefesta.exception.ConflictException;
+import com.unilavras.ateliefesta.exception.ForbiddenOperationException;
+import org.springframework.beans.factory.annotation.Value;
 import com.unilavras.ateliefesta.model.Usuario;
 import com.unilavras.ateliefesta.repository.UsuarioRepository;
 import com.unilavras.ateliefesta.security.JwtService;
@@ -21,14 +23,25 @@ public class AuthService {
     private final PasswordEncoder encoder;
     private final JwtService jwt;
 
-    public AuthService(UsuarioRepository usuarios, PasswordEncoder encoder, JwtService jwt) {
+    private final boolean cadastroAberto;
+
+    public AuthService(UsuarioRepository usuarios, PasswordEncoder encoder, JwtService jwt,
+                       @Value("${app.registration.enabled:true}") boolean cadastroAberto) {
         this.usuarios = usuarios;
         this.encoder = encoder;
         this.jwt = jwt;
+        this.cadastroAberto = cadastroAberto;
+    }
+
+    public boolean isCadastroAberto() {
+        return cadastroAberto;
     }
 
     @Transactional
     public AuthResponse registrar(RegisterRequest req) {
+        if (!cadastroAberto) {
+            throw new ForbiddenOperationException("O cadastro de novos usuários está desativado.");
+        }
         String email = normalizar(req.email());
         if (usuarios.existsByEmail(email)) {
             throw new ConflictException("Já existe uma conta com este e-mail.");

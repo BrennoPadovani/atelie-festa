@@ -21,6 +21,10 @@ public final class AuthDtos {
             @NotBlank(message = Msg.OBRIGATORIO) String senha) {
     }
 
+    /** Configuração pública: o frontend esconde "Cadastre-se" quando o cadastro está desativado. */
+    public record AuthConfigResponse(boolean cadastroAberto) {
+    }
+
     public record AuthResponse(String token, String nome, String email) {
     }
 }

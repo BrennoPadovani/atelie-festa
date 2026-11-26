@@ -4,10 +4,12 @@ import AuthCard from '../components/AuthCard'
 import ErrorAlert from '../components/ErrorAlert'
 import Field from '../components/Field'
 import { useAuth } from '../hooks/useAuth'
+import { useCadastroAberto } from '../hooks/useCadastroAberto'
 import { errorInfo } from '../utils/format'
 
 export default function Login() {
   const { user, login } = useAuth()
+  const { aberto: cadastroAberto } = useCadastroAberto()
   const navigate = useNavigate()
   const location = useLocation()
   const [form, setForm] = useState({ email: '', senha: '' })
@@ -51,12 +53,14 @@ export default function Login() {
         <button type="submit" className="btn btn-primary w-full" disabled={loading}>
           {loading ? 'Entrando…' : 'Entrar'}
         </button>
-        <p className="text-center text-sm text-stone-600">
-          Ainda não tem conta?{' '}
-          <Link to="/register" className="font-bold text-rose-600 hover:underline">
-            Cadastre-se
-          </Link>
-        </p>
+        {cadastroAberto && (
+          <p className="text-center text-sm text-stone-600">
+            Ainda não tem conta?{' '}
+            <Link to="/register" className="font-bold text-rose-600 hover:underline">
+              Cadastre-se
+            </Link>
+          </p>
+        )}
       </form>
     </AuthCard>
   )

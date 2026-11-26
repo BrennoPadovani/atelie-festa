@@ -95,6 +95,18 @@ Abra a URL da Vercel e confira:
 2. **Vídeo (5 a 7 min):** apresente-se com o nome completo, mostre o sistema **no ar**, o código (camadas do backend, JWT, Swagger) e cada requisito do trabalho. Envie ao Google Drive com acesso **"Qualquer pessoa com o link — Leitor"** ou ao YouTube como **Não listado**. Teste o link numa janela anônima.
 3. Crie um arquivo `.txt` ou `.md` contendo **o link do GitHub e o link do vídeo** e envie na plataforma.
 
+## 8. (Opcional) Colocar em uso real depois da correção
+
+Para a correção, deixe tudo como está (o professor entra com `brenno@ateliefesta.com` / `123456` ou cria conta). Se alguém for **usar de verdade** com clientes reais, no Render → Environment:
+
+| Variável | Valor |
+|---|---|
+| `REGISTRATION_ENABLED` | `false` (ninguém mais consegue criar conta) |
+| `SEED_ENABLED` | `false` (sem dados e senha de demonstração) |
+| `OWNER_EMAIL` / `OWNER_NOME` / `OWNER_SENHA` | e-mail, nome e senha da responsável (mín. 6 caracteres) |
+
+Se o banco já tiver o usuário de demonstração, crie um banco/projeto Supabase novo (ou apague as linhas das tabelas `agendamentos`, `clientes` e `usuarios` no *Table Editor*) antes de reiniciar com essas variáveis.
+
 ## Problemas comuns
 
 | Sintoma | Causa provável | Solução |

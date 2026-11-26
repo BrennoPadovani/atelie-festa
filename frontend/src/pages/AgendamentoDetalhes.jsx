@@ -7,7 +7,7 @@ import StatusBadge from '../components/StatusBadge'
 import Toast from '../components/Toast'
 import * as agendamentoService from '../services/agendamentoService'
 import {
-  MODALIDADES, STATUS, copiarTexto, errorInfo, formatarData, formatarHora, formatarMoeda, proximoStatus, resumoWhatsApp,
+  MODALIDADES, STATUS, copiarTexto, errorInfo, formatarData, formatarHora, formatarMoeda, linkWhatsApp, proximoStatus, resumoWhatsApp,
 } from '../utils/format'
 
 function Item({ titulo, children }) {
@@ -26,6 +26,7 @@ export default function AgendamentoDetalhes() {
   const [carga, setCarga] = useState({ id: null, ag: null, erro: null })
   const [toast, setToast] = useState(null)
   const [confirmando, setConfirmando] = useState(false)
+  const [cancelando, setCancelando] = useState(false)
   const [ocupado, setOcupado] = useState(false)
   const fecharToast = useCallback(() => setToast(null), [])
 
@@ -60,6 +61,18 @@ export default function AgendamentoDetalhes() {
     }
   }
 
+  const mudarStatus = async (novo, aoTerminar) => {
+    setOcupado(true)
+    try {
+      setAg(await agendamentoService.atualizarStatus(ag.id, novo))
+      aoTerminar?.()
+    } catch (e) {
+      setToast({ type: 'error', message: errorInfo(e).message })
+    } finally {
+      setOcupado(false)
+    }
+  }
+
   const excluir = async () => {
     setOcupado(true)
     try {
@@ -83,6 +96,8 @@ export default function AgendamentoDetalhes() {
   }
 
   const proximo = proximoStatus(ag.status)
+  const encerrado = ag.status === 'CANCELADO' || ag.status === 'ENTREGUE'
+  const whatsapp = linkWhatsApp(ag.cliente.telefone, resumoWhatsApp(ag))
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <Link to="/" className="text-sm font-bold text-rose-600 hover:underline">← Voltar à agenda</Link>
@@ -94,12 +109,26 @@ export default function AgendamentoDetalhes() {
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" onClick={copiar}>📋 Copiar resumo para WhatsApp</button>
+          {whatsapp && (
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              💬 Abrir WhatsApp da cliente
+            </a>
+          )}
           {proximo && (
             <button type="button" className="btn btn-secondary" disabled={ocupado} onClick={avancar}>
               Avançar: {STATUS[proximo].label}
             </button>
           )}
           <Link to={`/agendamentos/${ag.id}/editar`} className="btn btn-ghost">Editar</Link>
+          {ag.status === 'CANCELADO' ? (
+            <button type="button" className="btn btn-ghost" disabled={ocupado} onClick={() => mudarStatus('AGENDADO')}>
+              Reabrir
+            </button>
+          ) : (
+            !encerrado && (
+              <button type="button" className="btn btn-ghost" onClick={() => setCancelando(true)}>Cancelar festa</button>
+            )
+          )}
           <button type="button" className="btn btn-danger" onClick={() => setConfirmando(true)}>Excluir</button>
         </div>
       </div>
@@ -141,6 +170,16 @@ export default function AgendamentoDetalhes() {
         loading={ocupado}
         onConfirm={excluir}
         onCancel={() => setConfirmando(false)}
+      />
+      <ConfirmDialog
+        open={cancelando}
+        title="Cancelar esta festa?"
+        message="A festa continua no histórico com o status Cancelado e deixa de aparecer como pendente. Você pode reabri-la depois."
+        confirmLabel="Cancelar festa"
+        cancelLabel="Voltar"
+        loading={ocupado}
+        onConfirm={() => mudarStatus('CANCELADO', () => setCancelando(false))}
+        onCancel={() => setCancelando(false)}
       />
       <Toast toast={toast} onClose={fecharToast} />
     </div>

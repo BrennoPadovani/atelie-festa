@@ -4,10 +4,12 @@ import AuthCard from '../components/AuthCard'
 import ErrorAlert from '../components/ErrorAlert'
 import Field from '../components/Field'
 import { useAuth } from '../hooks/useAuth'
+import { useCadastroAberto } from '../hooks/useCadastroAberto'
 import { errorInfo } from '../utils/format'
 
 export default function Register() {
   const { user, register } = useAuth()
+  const { aberto, carregado } = useCadastroAberto()
   const navigate = useNavigate()
   const [form, setForm] = useState({ nome: '', email: '', senha: '', confirmar: '' })
   const [erros, setErros] = useState({})
@@ -15,6 +17,7 @@ export default function Register() {
   const [loading, setLoading] = useState(false)
 
   if (user) return <Navigate to="/" replace />
+  if (carregado && !aberto) return <Navigate to="/login" replace />
 
   const set = (campo) => (e) => setForm({ ...form, [campo]: e.target.value })
 

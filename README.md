@@ -49,7 +49,7 @@ npm run dev                   # http://localhost:5173
 
 ### Testes
 ```bash
-cd backend && ./mvnw test     # 15 testes de integração (JWT, CRUD, regras de negócio, ordenação)
+cd backend && ./mvnw test     # 19 testes de integração (JWT, CRUD, regras de negócio, ordenação)
 cd frontend && npm run lint && npm run build
 ```
 
@@ -65,6 +65,8 @@ cd frontend && npm run lint && npm run build
 | `JWT_EXPIRATION_MINUTES` | Validade do token (padrão 120) |
 | `CORS_ALLOWED_ORIGINS` | URL(s) do frontend, separadas por vírgula, sem `/` final |
 | `SEED_ENABLED` | `true` cria usuário/clientes/festas de exemplo se o banco estiver vazio |
+| `REGISTRATION_ENABLED` | `true` (padrão) permite cadastro público; `false` bloqueia `POST /auth/register` (403) e esconde "Cadastre-se" |
+| `OWNER_EMAIL` / `OWNER_NOME` / `OWNER_SENHA` | (opcional) cria a conta da responsável na subida, se o e-mail não existir; com ela definida o seed de demonstração é ignorado |
 
 **Frontend** — `frontend/.env.example`: `VITE_API_URL` (URL do backend, sem `/` final; lida **no build**).
 
@@ -73,6 +75,7 @@ cd frontend && npm run lint && npm run build
 | Rota | Acesso |
 |---|---|
 | `POST /auth/register`, `POST /auth/login` | público (retornam `{ token, nome, email }`) |
+| `GET /auth/config` | público (informa se o cadastro está aberto) |
 | `GET/POST /api/clientes`, `GET/PUT/DELETE /api/clientes/{id}` | JWT |
 | `GET/POST /api/agendamentos`, `GET/PUT/DELETE /api/agendamentos/{id}`, `PATCH /api/agendamentos/{id}/status` | JWT |
 | `GET /api/agendamentos?status=&dataInicio=&dataFim=&busca=` | filtros opcionais; sempre ordenado por data e horário |
@@ -84,7 +87,9 @@ Envie `Authorization: Bearer <token>` nas rotas protegidas (no Swagger: botão *
 - **Excluir cliente com festas é bloqueado (409)** — sem `cascade` de remoção, para nunca apagar agendamentos sem querer.
 - **Sinal ≤ total** é validado no backend (e espelhado no frontend); o **saldo** é calculado pelo backend.
 - **Transição de status é livre** (sem máquina de estados); o botão "Avançar" segue o fluxo Agendado → Aguardando arte → Em produção → Pronto → Entregue.
-- **Cadastro público sempre cria `ROLE_USER`** (o campo `role` é ignorado).
+- **Cadastro público sempre cria `ROLE_USER`** (o campo `role` é ignorado) e pode ser desligado por `REGISTRATION_ENABLED=false` para uso real, com a conta criada por `OWNER_*`.
+- **Festas canceladas** ficam no histórico com status *Cancelado* (podem ser reabertas); excluir é a opção definitiva.
+- **WhatsApp:** o botão abre a conversa com a cliente (`wa.me`) com o resumo já escrito; também é possível só copiar o texto.
 - Respostas de erro padronizadas: `{ timestamp, status, error, message, fieldErrors }`.
 - `ddl-auto=update` em produção (sem Flyway, por ser um projeto acadêmico).
 

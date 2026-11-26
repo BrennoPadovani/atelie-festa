@@ -29,3 +29,7 @@ services:
       # Popula usuário/clientes/festas de demonstração se o banco estiver vazio.
       - key: SEED_ENABLED
         value: "true"
+      # Uso real (não só correção): REGISTRATION_ENABLED=false, SEED_ENABLED=false e
+      # OWNER_EMAIL / OWNER_NOME / OWNER_SENHA para criar a conta da responsável.
+      - key: REGISTRATION_ENABLED
+        value: "true"

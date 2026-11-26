@@ -101,3 +101,15 @@ export async function copiarTexto(texto) {
     return ok
   }
 }
+
+/**
+ * Link wa.me para abrir a conversa com a cliente (com o texto já preenchido).
+ * Aceita (35) 99999-0000, +55 35 99999-0000 etc. Retorna null se o telefone não parecer válido (10 a 11 dígitos + DDI opcional).
+ */
+export function linkWhatsApp(telefone, texto = '') {
+  let d = String(telefone ?? '').replace(/\D/g, '')
+  if (d.startsWith('55') && d.length >= 12) d = d.slice(2)
+  if (d.length < 10 || d.length > 11) return null
+  const query = texto ? `?text=${encodeURIComponent(texto)}` : ''
+  return `https://wa.me/55${d}${query}`
+}
